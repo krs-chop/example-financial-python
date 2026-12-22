@@ -25,7 +25,7 @@ class GenerateChartsTests(unittest.TestCase):
             "OVX": series([70 + index % 25 for index in range(300)]),
         }
         self.macro_data = {
-            "MORTGAGE30US": series([6 + index % 10 * 0.1 for index in range(300)]),
+            "OBMMIVA30YF": series([6 + index % 10 * 0.1 for index in range(300)]),
             "DGS10": series([3 + index % 10 * 0.1 for index in range(300)]),
             "SPDIVY": pd.DataFrame({"date": [dates[-1]], "close": [1.5]}),
         }

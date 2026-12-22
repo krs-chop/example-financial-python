@@ -205,11 +205,11 @@ def chart_ovx(data: dict[str, pd.DataFrame]) -> None:
 
 
 def chart_mortgage(macro_data: dict[str, pd.DataFrame]) -> None:
-    frame = macro_data.get("MORTGAGE30US", pd.DataFrame()).copy()
+    frame = macro_data.get("OBMMIVA30YF", pd.DataFrame()).copy()
     fig, ax = plt.subplots(figsize=(10, 4))
     if frame.empty:
         ax.text(0.5, 0.5, "Mortgage data unavailable", ha="center", va="center")
-        ax.set_title("30-Year Fixed Mortgage Rate (FRED)")
+        ax.set_title("VA 30-Year Fixed Mortgage Rate (FRED)")
         _save(fig, "mortgage")
         return
 
@@ -223,7 +223,7 @@ def chart_mortgage(macro_data: dict[str, pd.DataFrame]) -> None:
     else:
         label, color = "SMA warming up", "yellow"
 
-    ax.plot(frame["date"], frame["close"], label="Mortgage Rate", color="purple")
+    ax.plot(frame["date"], frame["close"], label="VA Mortgage Rate", color="purple")
     ax.plot(frame["date"], frame["sma"], label="12-Week SMA", color="orange")
     ax.fill_between(
         frame["date"],
@@ -235,7 +235,7 @@ def chart_mortgage(macro_data: dict[str, pd.DataFrame]) -> None:
         alpha=0.25,
     )
     _add_regime_label(ax, label, color)
-    ax.set_title("30-Year Fixed Mortgage Rate (FRED) vs Simple Moving Average (SMA)")
+    ax.set_title("VA 30-Year Fixed Mortgage Rate (FRED) vs Simple Moving Average (SMA)")
     ax.legend()
     _save(fig, "mortgage")
 

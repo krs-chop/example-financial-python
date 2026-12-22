@@ -17,6 +17,16 @@ CBOE_HISTORY_URLS = {
     "VIX": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
     "OVX": "https://cdn.cboe.com/api/global/us_indices/daily_prices/OVX_History.csv",
 }
+ADJUSTED_CLOSE_SYMBOLS = {
+    "SPY",
+    "QQQ",
+    "ARKK",
+    "SCHD",
+    "JEPQ",
+    "VIIIX",
+    "VTSNX",
+    "VITAX",
+}
 
 
 def _normalize_frame(frame: pd.DataFrame) -> pd.DataFrame:
@@ -41,7 +51,7 @@ def _normalize_frame(frame: pd.DataFrame) -> pd.DataFrame:
 def fetch_yahoo_series(symbol: str) -> pd.DataFrame:
     history = yf.Ticker(symbol).history(
         period=MARKET_HISTORY_PERIOD,
-        auto_adjust=(symbol in {"SPY", "QQQ", "ARKK", "SCHD", "JEPQ"}),
+        auto_adjust=symbol in ADJUSTED_CLOSE_SYMBOLS,
     )
     return _normalize_frame(history)
 
@@ -146,13 +156,16 @@ def fetch_all_data() -> tuple[dict[str, pd.DataFrame], dict[str, pd.DataFrame]]:
         "ARKK": fetch_yahoo_series("ARKK"),
         "SCHD": fetch_yahoo_series("SCHD"),
         "JEPQ": fetch_yahoo_series("JEPQ"),
+        "VIIIX": fetch_yahoo_series("VIIIX"),
+        "VTSNX": fetch_yahoo_series("VTSNX"),
+        "VITAX": fetch_yahoo_series("VITAX"),
         "VIX": fetch_cboe_series("VIX", CBOE_HISTORY_URLS["VIX"]),
         "MOVE": fetch_yahoo_series("^MOVE"),
         "TNX": fetch_yahoo_series("^TNX"),
         "OVX": fetch_cboe_series("OVX", CBOE_HISTORY_URLS["OVX"]),
     }
     macro_data = {
-        "MORTGAGE30US": fetch_fred_series("MORTGAGE30US"),
+        "OBMMIVA30YF": fetch_fred_series("OBMMIVA30YF"),
         "SPDIVY": fetch_spy_dividend_yield(),
         "DGS10": fetch_fred_series("DGS10"),
     }
